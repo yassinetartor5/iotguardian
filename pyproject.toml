@@ -1,0 +1,20 @@
+# Réglages communs des outils Python du dépôt (ruff, pytest).
+# Les dépendances sont dans api/requirements*.txt.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F : erreurs de base · I : ordre des imports · UP : syntaxe moderne · B : pièges courants
+select = ["E", "F", "I", "UP", "B"]
+# B008 : FastAPI utilise volontairement Depends(...) dans les valeurs par défaut.
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["api/tests"]
+pythonpath = ["api"]
+addopts = "-q"

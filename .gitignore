@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Données locales : jamais dans le dépôt
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Fichiers d'exemple volumineux, à régénérer avec scripts/gen_samples.py
+samples/*_24h*.jsonl
+
+# Éditeurs et systèmes
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.env
+!deploy/*.env.example

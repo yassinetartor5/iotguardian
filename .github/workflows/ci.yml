@@ -1,0 +1,27 @@
+# Intégration continue, version 1 : seulement le style.
+# Les tests s'y ajoutent au jour 5.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Lint et tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Installer ruff
+        run: pip install ruff==0.17.6
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
